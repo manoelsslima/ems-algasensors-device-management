@@ -1,4 +1,4 @@
-package br.com.vortrix.device.management;
+package br.com.vortrix.device.management.common;
 
 import io.hypersistence.tsid.TSID;
 
