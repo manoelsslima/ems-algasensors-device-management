@@ -1,6 +1,7 @@
 package br.com.vortrix.device.management.api.controller;
 
 import br.com.vortrix.device.management.api.model.SensorInputDTO;
+import br.com.vortrix.device.management.api.model.SensorOutputDTO;
 import br.com.vortrix.device.management.common.IdGenerator;
 import br.com.vortrix.device.management.domain.model.Sensor;
 import br.com.vortrix.device.management.domain.model.SensorId;
@@ -18,7 +19,7 @@ public class SensorController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Sensor create(@RequestBody SensorInputDTO sensorInputDTO) {
+    public SensorOutputDTO create(@RequestBody SensorInputDTO sensorInputDTO) {
         Sensor sensor = Sensor.builder()
                 .id(new SensorId(IdGenerator.generateTSID()))
                 .name(sensorInputDTO.getName())
@@ -29,6 +30,15 @@ public class SensorController {
                 .enabled(false)
                 .build();
 
-        return sensorRepository.saveAndFlush(sensor);
+        sensor = sensorRepository.saveAndFlush(sensor);
+        return SensorOutputDTO.builder()
+                .id(sensor.getId().getValue())
+                .name(sensor.getName())
+                .ip(sensor.getIp())
+                .location(sensor.getLocation())
+                .protocol(sensor.getProtocol())
+                .model(sensor.getModel())
+                .enabled(sensor.getEnabled())
+                .build();
     }
 }
