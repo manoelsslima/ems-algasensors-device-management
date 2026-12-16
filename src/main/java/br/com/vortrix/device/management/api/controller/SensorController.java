@@ -51,6 +51,19 @@ public class SensorController {
         return convertToModel(sensor);
     }
 
+    @PutMapping("{sensorId}")
+    //@ResponseStatus(HttpStatus.NO_CONTENT)
+    public SensorOutputDTO update(@PathVariable TSID sensorId, @RequestBody SensorInputDTO sensorInputDTO) {
+        Sensor sensor = sensorRepository.findById(new SensorId(sensorId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        sensor.setName(sensorInputDTO.getName());
+        sensor.setIp(sensorInputDTO.getIp());
+        sensor.setLocation(sensorInputDTO.getLocation());
+        sensor.setProtocol(sensorInputDTO.getProtocol());
+        sensor.setModel(sensorInputDTO.getModel());
+        sensor = sensorRepository.saveAndFlush(sensor);
+        return convertToModel(sensor);
+    }
+
     private SensorOutputDTO convertToModel(Sensor sensor) {
         return SensorOutputDTO.builder()
                 .id(sensor.getId().getValue())
