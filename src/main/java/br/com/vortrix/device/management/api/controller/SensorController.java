@@ -64,6 +64,13 @@ public class SensorController {
         return convertToModel(sensor);
     }
 
+    @DeleteMapping("{sensorId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable TSID sensorId) {
+        Sensor sensor = sensorRepository.findById(new SensorId(sensorId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        sensorRepository.deleteById(sensor.getId());
+    }
+
     private SensorOutputDTO convertToModel(Sensor sensor) {
         return SensorOutputDTO.builder()
                 .id(sensor.getId().getValue())
