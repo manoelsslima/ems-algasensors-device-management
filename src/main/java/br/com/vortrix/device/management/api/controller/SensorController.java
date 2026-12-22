@@ -1,5 +1,6 @@
 package br.com.vortrix.device.management.api.controller;
 
+import br.com.vortrix.device.management.api.client.SensorMonitoringClient;
 import br.com.vortrix.device.management.api.model.SensorInputDTO;
 import br.com.vortrix.device.management.api.model.SensorOutputDTO;
 import br.com.vortrix.device.management.common.IdGenerator;
@@ -21,6 +22,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class SensorController {
 
     private final SensorRepository sensorRepository;
+    private final SensorMonitoringClient sensorMonitoringClient;
 
     @GetMapping
     public Page<SensorOutputDTO> search(@PageableDefault Pageable pageable) {
@@ -69,6 +71,8 @@ public class SensorController {
     public void delete(@PathVariable TSID sensorId) {
         Sensor sensor = sensorRepository.findById(new SensorId(sensorId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         sensorRepository.deleteById(sensor.getId());
+
+        sensorMonitoringClient.disableMonitoring(sensorId);
     }
 
     @PutMapping("{sensorId}/enable")
@@ -77,6 +81,8 @@ public class SensorController {
         Sensor sensor = sensorRepository.findById(new SensorId(sensorId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         sensor.setEnabled(true);
         sensorRepository.saveAndFlush(sensor);
+
+        sensorMonitoringClient.enableMonitoring(sensorId);
     }
 
     @DeleteMapping("{sensorId}/enable")
@@ -85,6 +91,8 @@ public class SensorController {
         Sensor sensor = sensorRepository.findById(new SensorId(sensorId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         sensor.setEnabled(false);
         sensorRepository.saveAndFlush(sensor);
+
+        sensorMonitoringClient.disableMonitoring(sensorId);
     }
 
     private SensorOutputDTO convertToModel(Sensor sensor) {
