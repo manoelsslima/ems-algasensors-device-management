@@ -7,7 +7,7 @@ import tools.jackson.databind.JacksonModule;
 import tools.jackson.databind.module.SimpleModule;
 
 /**
- * Adiciona um módulo do Jackson que sabe serializar um TSID.
+ * Adiciona os módulos do Jackson que sabem serializar e desserializar um TSID.
  */
 @Configuration
 public class TSIDJacksonConfig {
@@ -16,6 +16,7 @@ public class TSIDJacksonConfig {
     public JacksonModule tsidModule() {
         SimpleModule module = new SimpleModule();
         module.addSerializer(TSID.class, new TSIDToStringSerializer());
+        module.addDeserializer(TSID.class, new StringToTSIDDeserializer());
         return module;
     }
 }

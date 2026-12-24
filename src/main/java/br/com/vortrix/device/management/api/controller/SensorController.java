@@ -1,7 +1,9 @@
 package br.com.vortrix.device.management.api.controller;
 
 import br.com.vortrix.device.management.api.client.SensorMonitoringClient;
+import br.com.vortrix.device.management.api.model.SensorDetailOutputDTO;
 import br.com.vortrix.device.management.api.model.SensorInputDTO;
+import br.com.vortrix.device.management.api.model.SensorMonitoringOutputDTO;
 import br.com.vortrix.device.management.api.model.SensorOutputDTO;
 import br.com.vortrix.device.management.common.IdGenerator;
 import br.com.vortrix.device.management.domain.model.Sensor;
@@ -34,6 +36,19 @@ public class SensorController {
     public SensorOutputDTO getOne(@PathVariable TSID sensorId) {
         Sensor sensor = sensorRepository.findById(new SensorId(sensorId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return convertToModel(sensor);
+    }
+
+    @GetMapping("{sensorId}/detail")
+    public SensorDetailOutputDTO getOneWithDetail(@PathVariable TSID sensorId) {
+        Sensor sensor = sensorRepository.findById(new SensorId(sensorId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        SensorMonitoringOutputDTO sensorMonitoringOutputDTO = sensorMonitoringClient.getDetail(sensorId);
+        SensorOutputDTO sensorOutputDTO = convertToModel(sensor);
+
+        return SensorDetailOutputDTO.builder()
+                .monitoring(sensorMonitoringOutputDTO)
+                .sensor(sensorOutputDTO)
+                .build();
     }
 
     @PostMapping

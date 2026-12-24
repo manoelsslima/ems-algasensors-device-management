@@ -9,6 +9,10 @@ import org.springframework.web.client.RestClient;
 
 import java.time.Duration;
 
+/**
+ * Preferir criar com o builder da classe RestClient, criando uma instância
+ * customizada com as configurações que o Spring adiciona.
+ */
 @Component
 @RequiredArgsConstructor
 public class RestClientFactory {

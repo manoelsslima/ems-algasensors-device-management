@@ -3,6 +3,7 @@ package br.com.vortrix.device.management.api.client.impl;
 import br.com.vortrix.device.management.api.client.RestClientFactory;
 import br.com.vortrix.device.management.api.client.SensorMonitoringClient;
 import br.com.vortrix.device.management.api.client.SensorMonitoringClientBadGatewayException;
+import br.com.vortrix.device.management.api.model.SensorMonitoringOutputDTO;
 import io.hypersistence.tsid.TSID;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -36,5 +37,19 @@ public class SensorMonitoringClientImpl implements SensorMonitoringClient {
                 .uri("/api/sensors/{sensorId}/monitoring/enable", sensorId)
                 .retrieve()
                 .toBodilessEntity();
+    }
+
+    /**
+     * Usa o Jackson para serializar a resposta.
+     *
+     * @param sensorId id do sensor
+     * @return {@link SensorMonitoringOutputDTO} detalhes do sensor
+     */
+    @Override
+    public SensorMonitoringOutputDTO getDetail(TSID sensorId) {
+        return restClient.get()
+                .uri("/api/sensors/{sensorId}/monitoring", sensorId)
+                .retrieve()
+                .body(SensorMonitoringOutputDTO.class);
     }
 }
