@@ -5,10 +5,9 @@ import br.com.vortrix.device.management.api.client.SensorMonitoringClient;
 import br.com.vortrix.device.management.api.client.SensorMonitoringClientBadGatewayException;
 import br.com.vortrix.device.management.api.model.SensorMonitoringOutputDTO;
 import io.hypersistence.tsid.TSID;
-import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-@Component
+// @Component
 public class SensorMonitoringClientImpl implements SensorMonitoringClient {
 
     private final RestClient restClient;
